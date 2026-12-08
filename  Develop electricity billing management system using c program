@@ -1,0 +1,62 @@
+#include <stdio.h>
+int totalUnits(int a[], int n);
+float calculateBill(int units);
+int main()
+{
+ int meter[3], units[3][2];
+ int total[3];
+ int i, j, grandTotal = 0;
+ printf("ELECTRICITY BILLING MANAGEMENT SYSTEM\n");
+ for(i = 0; i < 3; i++)
+ {
+ printf("\nEnter Meter Number of House %d: ", i + 1);
+ scanf("%d", &meter[i]);
+ printf("Enter electricity units for 2 months:\n");
+ total[i] = 0;
+ for(j = 0; j < 2; j++)
+ {
+ scanf("%d", &units[i][j]);
+ total[i] = total[i] + units[i][j];
+ }
+ }
+ printf("\n===== ELECTRICITY BILL REPORT =====\n");
+ for(i = 0; i < 3; i++)
+ {
+ printf("\nHouse %d", i + 1);
+ printf("\nMeter Number = %d", meter[i]);
+ printf("\nMonthly Units = ");
+ for(j = 0; j < 2; j++)
+ {
+ printf("%d ", units[i][j]);
+ }
+ printf("\nTotal Units = %d", total[i]);
+ printf("\nElectricity Bill = Rs. %.2f",
+ calculateBill(total[i]));
+ grandTotal = grandTotal + total[i];
+ }
+ printf("\n\n===== BITWISE OPERATIONS =====");
+ printf("\nAND = %d", meter[0] & 1);
+ printf("\nOR = %d", meter[0] | 1);
+ printf("\nXOR = %d", meter[0] ^ 1);
+ printf("\n\nTotal Electricity Consumption = %d",
+ totalUnits(total, 3));
+ return 0;
+} 2
+float calculateBill(int units)
+{
+ float bill;
+ if(units <= 100)
+ bill = units * 1.5;
+ else if(units <= 200)
+ bill = 150 + (units - 100) * 2;
+ else
+ bill = 350 + (units - 200) * 3;
+ return bill;
+}
+int totalUnits(int a[], int n)
+{
+ if(n == 0)
+ return 0;
+ else
+ return a[n - 1] + totalUnits(a, n - 1);
+}
